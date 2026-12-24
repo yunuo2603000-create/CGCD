@@ -26,6 +26,18 @@ def mapping(y,pseudo):
     return match(y[valid],pseudo[valid])
 
 
+def discovery_metrics(y, pseudo, lookup):
+    """Evaluate the actual accepted pseudo-labels, including rejected novel rows in coverage."""
+    novel = y >= OLD
+    kept = novel & (pseudo >= OLD)
+    mapped = np.array([lookup.get(int(k), -1) for k in pseudo])
+    hits = int((kept & (mapped == y)).sum())
+    return dict(coverage=float(kept.sum()/max(1, novel.sum())),
+                correct_fraction=float(hits/max(1, novel.sum())),
+                accepted_ari=float(adjusted_rand_score(y[kept],pseudo[kept]))
+                if kept.sum() > 1 else None)
+
+
 def diagnostic(x, truth, seed):
     idx = truth>=OLD
     y = truth[idx]
@@ -71,7 +83,10 @@ def report(out, results):
     rows = []
     for seed,groups in results.items():
         for group,g in groups.items():
-            metrics = {k:g[k] for k in ('diagnostic','detection','test') if k in g}
+            metrics = {k:g[k] for k in ('diagnostic','detection','discovery','test') if k in g}
+            if group == 'S':
+                metrics.update({k:g['train'][k] for k in
+                                ('microclusters','estimated_k','selected_novel','deferred')})
             row = pd.json_normalize(metrics).iloc[0].to_dict() if metrics else {}
             row.update(seed=seed,group=group,clusters=g.get('train',{}).get('clusters'),
                        failure=g.get('train',{}).get('expansion_failure'))
@@ -80,6 +95,10 @@ def report(out, results):
     frame.to_csv(out/'paired.csv',index=False)
     numeric = frame.drop(columns=['seed','group']).select_dtypes('number').columns
     frame.groupby('group')[numeric].agg(['count','mean','std']).to_csv(out/'summary.csv')
+    if 'S' in frame.group.values:
+        write(out/'decision.json',dict(branch='semantic',seeds=sorted(results),
+                                       tested=[s for s,g in results.items() if 'test' in g['S']]))
+        return
     paired = [s for s,g in results.items() if all('test' in g.get(m,{}) for m in 'BD')]
     decision = dict(paired_seeds=paired,decision='pending',reason='Need three complete paired tests')
     if set(paired)=={42,43,44}:

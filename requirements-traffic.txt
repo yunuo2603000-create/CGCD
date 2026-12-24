@@ -10,3 +10,4 @@ matplotlib==3.10.6
 pytorch-metric-learning==2.9.0
 huggingface-hub==0.35.3
 tabpfn-common-utils==0.1.9
+requests==2.34.2
