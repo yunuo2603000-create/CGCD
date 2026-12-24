@@ -1,0 +1,19 @@
+{
+  "paired_seeds": [
+    42,
+    43,
+    44
+  ],
+  "decision": "B",
+  "wins": 2,
+  "mean_D_minus_B": {
+    "novel_accuracy": 0.006268177715374587,
+    "macro_f1": -0.0682729220890988,
+    "old_drop_pp": 17.155293816412758
+  },
+  "sample_std_D_minus_B": {
+    "novel_accuracy": 0.01231567882358257,
+    "macro_f1": 0.16465010600742916,
+    "old_drop_pp": 32.89538912308403
+  }
+}

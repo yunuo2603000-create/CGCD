@@ -1,0 +1,12 @@
+torch==2.8.0
+torchvision==0.23.0
+tabpfn==2.2.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+tqdm==4.67.1
+matplotlib==3.10.6
+pytorch-metric-learning==2.9.0
+huggingface-hub==0.35.3
+tabpfn-common-utils==0.1.9
