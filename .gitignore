@@ -1,0 +1,27 @@
+# Local environment and IDE files
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.venv/
+.env
+.env.*
+
+# Third-party datasets and model weights
+/UNSW-NB15/
+/weights/
+
+# Keep only aggregate experiment reports
+/traffic_runs*/
+!/traffic_runs/
+/traffic_runs/*
+!/traffic_runs/audit.json
+!/traffic_runs/decision.json
+!/traffic_runs/paired.csv
+!/traffic_runs/summary.csv
+!/traffic_runs/locked/
+/traffic_runs/locked/*
+!/traffic_runs/locked/audit.json
+!/traffic_runs/locked/decision.json
+!/traffic_runs/locked/paired.csv
+!/traffic_runs/locked/summary.csv
